@@ -1,7 +1,7 @@
 {
   "scope": "Reconstruction from four hard-coded published W/G summary pairs. This verifies algebraic consistency, not raw-ballot provenance or a real attack.",
   "source_url": "https://github.com/thetarocks/dao-sybil-resilience/blob/main/run_sybil_pipeline.py",
-  "source_sha256": "30cbab95d80bf7b73642b61085aa0e0640f3e942daa1f25f668f9df380605ff9",
+  "source_sha256": "cb8243b80c21da940f245b5bc190ceaa47aa8f7e6f6185cf49334357bacff9e3",
   "condition": "(sqrt(k)-1)*W > G",
   "cases": [
     {
@@ -16,13 +16,13 @@
     },
     {
       "name": "ACryptoS LTIPP",
-      "W": 4252.89,
-      "G": 16856.83,
-      "r": 3.9636,
-      "k_star": 25,
-      "computed_strict_k_min": 25,
-      "gain_at_threshold": 17011.56,
-      "gain_one_below": 16581.9308643703
+      "W": 4030.424074057862,
+      "G": 6257.256652455573,
+      "r": 1.5525057754420664,
+      "k_star": 7,
+      "computed_strict_k_min": 7,
+      "gain_at_threshold": 6633.0757040270155,
+      "gain_one_below": 5842.058354413259
     },
     {
       "name": "Arbitrum Coalition",

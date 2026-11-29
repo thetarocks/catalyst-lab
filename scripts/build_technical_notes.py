@@ -24,7 +24,7 @@ def table(rows,widths):
  return t
 def chrome(canvas,doc):
  w,h=doc.pagesize;canvas.setFillColor(HexColor('#172b24'));canvas.rect(0,h-10,w,10,fill=1,stroke=0)
- canvas.setFont('Helvetica',8);canvas.setFillColor(HexColor('#536158'));canvas.drawString(48,29,'YOUR CATALYST / PROJECT TECHNICAL NOTE / 21 OCT 2026');canvas.drawRightString(w-48,29,str(doc.page))
+ canvas.setFont('Helvetica',8);canvas.setFillColor(HexColor('#536158'));canvas.drawString(48,29,'YOUR CATALYST / PROJECT TECHNICAL NOTE / 29 NOV 2026');canvas.drawRightString(w-48,29,str(doc.page))
 def write(name,story,title):
  SimpleDocTemplate(str(OUT/name),pagesize=(595.28,841.89),leftMargin=48,rightMargin=48,topMargin=45,bottomMargin=50,title=title,author='Your Catalyst',subject='Project-hosted technical note; not a peer-reviewed publication').build(story,onFirstPage=chrome,onLaterPages=chrome)
 

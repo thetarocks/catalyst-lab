@@ -18,7 +18,7 @@ def test_dynamic_benchmark_is_paired_replayable_and_keeps_the_frozen_seat():
 
 def test_equal_split_summary_thresholds_are_strict_boundaries():
     import math
-    cases=[(4272.48,3992.73,4),(4252.89,16856.83,25),(5192.48,73484.43,230),(3834.53,110816.18,894)]
+    cases=[(4272.48,3992.73,4),(4030.424074057862,6257.256652455573,7),(5192.48,73484.43,230),(3834.53,110816.18,894)]
     for w,g,k in cases:
         assert (math.sqrt(k)-1)*w > g
         assert (math.sqrt(k-1)-1)*w <= g

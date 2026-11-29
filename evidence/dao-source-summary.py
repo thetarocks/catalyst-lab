@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 
 DATA = [
     {"name": "Grants Milestone 1", "W": 4272.48, "G": 3992.73, "r": 0.9345, "k_star": 4},
-    {"name": "ACryptoS LTIPP", "W": 4252.89, "G": 16856.83, "r": 3.9636, "k_star": 25},
+    {"name": "ACryptoS LTIPP", "W": 4030.424074057862, "G": 6257.256652455573, "r": 1.5525057754420664, "k_star": 7},
     {"name": "Arbitrum Coalition", "W": 5192.48, "G": 73484.43, "r": 14.1521, "k_star": 230},
     {"name": "Security Enhancement", "W": 3834.53, "G": 110816.18, "r": 28.8995, "k_star": 894}
 ]
@@ -36,7 +36,13 @@ def render_plot(output_filename="empirical_reversal_thresholds_k_boundary_phase_
             f"{row['name']}\n($r$ = {row['r']:.2f}, $k^*$ = {int(row['k_star'])})",
             (row['W'], row['G']),
             textcoords="offset points",
-            xytext=(10, -5),
+            xytext=(15, 18) if row["name"] == "Grants Milestone 1" else (
+                (-145, 30) if row["name"] == "ACryptoS LTIPP"
+                else (10, -5)),
+            arrowprops={"arrowstyle": "-", "color": "0.4"}
+            if row["name"] in {
+                "Grants Milestone 1", "ACryptoS LTIPP"
+            } else None,
             fontsize=9,
             fontweight='bold'
         )
