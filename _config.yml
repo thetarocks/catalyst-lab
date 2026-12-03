@@ -1,0 +1,4 @@
+# These directories contain build inputs. The rendered pages are under site/.
+exclude:
+  - scripts
+  - wordpress

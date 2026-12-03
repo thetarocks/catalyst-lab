@@ -3,8 +3,8 @@
 }
 body {
   margin: 0;
-  background: #f4f1e9;
-  color: #172b24;
+  background: var(--paper);
+  color: var(--ink);
   font:
     16px/1.7 Arial,
     sans-serif;
@@ -26,7 +26,7 @@ select {
   touch-action: manipulation;
 }
 :focus-visible {
-  outline: 3px solid #ad683c;
+  outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
 .allocation-shell {
@@ -34,30 +34,13 @@ select {
   margin: auto;
   padding: 26px 4% 65px;
 }
-.allocation-nav {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px 25px;
-  font-size: 12px;
-  padding-bottom: 23px;
-  border-bottom: 1px solid #bdc9ae;
-}
-.allocation-nav a {
-  text-decoration: none;
-}
-.allocation-nav .brand {
-  font-weight: bold;
-  margin-right: auto;
-  font-size: 15px;
-}
 .allocation-intro {
   padding: 28px 0 22px;
 }
 .eyebrow {
   font: 10px/1.8 monospace;
   letter-spacing: 0.8px;
-  color: #536158;
+  color: var(--muted);
   margin: 0 0 13px;
 }
 h1 {
@@ -69,12 +52,12 @@ h1 {
 }
 h1 em {
   font-family: Georgia, serif;
-  color: #285b42;
+  color: var(--accent);
   font-weight: 400;
 }
 .author {
   font-size: 12px;
-  color: #536158;
+  color: var(--muted);
   margin: 14px 0;
 }
 .intro-row {
@@ -86,11 +69,11 @@ h1 em {
 .intro-row > p {
   font-size: 14px;
   line-height: 1.85;
-  color: #485b4b;
+  color: var(--muted);
 }
 .workbench {
-  background: #172b24;
-  color: #f4f1e9;
+  background: var(--ink-panel);
+  color: var(--on-panel);
   border-radius: 13px;
   padding: 27px;
 }
@@ -100,7 +83,7 @@ h1 em {
   letter-spacing: -0.7px;
 }
 .workbench .eyebrow {
-  color: #b8c9a8;
+  color: var(--panel-muted);
 }
 .presets {
   display: flex;
@@ -111,16 +94,16 @@ h1 em {
 .presets button {
   font-size: 11px;
   padding: 8px 13px;
-  border: 1px solid #8a9d78;
+  border: 1px solid var(--panel-line);
   border-radius: 22px;
   background: transparent;
-  color: #e4edda;
+  color: var(--on-panel);
   min-height: 38px;
 }
 .presets button[aria-pressed="true"] {
-  background: #d7ff3f;
-  border-color: #d7ff3f;
-  color: #172b24;
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--ink);
 }
 .live-controls {
   display: flex;
@@ -130,14 +113,14 @@ h1 em {
 }
 .live-controls label {
   font-size: 11px;
-  color: #c7d5b9;
+  color: var(--panel-muted);
   display: block;
 }
 .live-controls select {
   display: block;
-  background: #263e32;
-  border: 1px solid #718567;
-  color: #f4f1e9;
+  background: var(--panel-surface);
+  border: 1px solid var(--panel-line);
+  color: var(--on-panel);
   padding: 8px 11px;
   border-radius: 6px;
   min-height: 40px;
@@ -162,29 +145,29 @@ h1 em {
 }
 .scenario-status {
   font: 10px/1.8 monospace;
-  color: #b8c9a8;
+  color: var(--panel-muted);
 }
 .seat-metrics {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
   padding: 18px 0;
-  border-top: 1px solid #4a6048;
+  border-top: 1px solid var(--panel-line);
 }
 .seat-metrics span {
   display: block;
   font-size: 10px;
-  color: #b8c9a8;
+  color: var(--panel-muted);
 }
 .seat-metrics strong {
   display: block;
   font-size: 25px;
-  color: #d7ff3f;
+  color: var(--yellow);
   font-weight: 500;
 }
 .chart-help {
   font-size: 11px;
-  color: #b8c9a8;
+  color: var(--panel-muted);
 }
 .audit-summary {
   padding: 30px 0;
@@ -194,9 +177,9 @@ h1 em {
 }
 .result-box {
   padding: 24px;
-  border: 1px solid #bac6ab;
+  border: 1px solid var(--line);
   border-radius: 10px;
-  background: #e8eddc;
+  background: var(--surface-alt);
 }
 .result-box h2 {
   font: 500 25px/1.25 Arial;
@@ -206,11 +189,11 @@ h1 em {
 .result-box p {
   font-size: 13px;
   line-height: 1.9;
-  color: #485b4b;
+  color: var(--muted);
 }
 .result-box .finding {
   font-size: 18px;
-  color: #172b24;
+  color: var(--ink);
   line-height: 1.6;
 }
 .artifact-links {
@@ -222,15 +205,15 @@ h1 em {
 }
 .artifact-links a {
   padding: 9px 13px;
-  border: 1px solid #a8b99a;
+  border: 1px solid var(--line);
   border-radius: 22px;
   text-decoration: none;
-  background: #f4f1e9;
+  background: var(--on-panel);
 }
 .allocation-footer {
   font-size: 12px;
   padding: 35px 0 0;
-  color: #536158;
+  color: var(--muted);
 }
 .allocation-notes {
   margin-top: 30px;
@@ -242,9 +225,9 @@ h1 em {
   font-weight: 500;
 }
 .invariant-panel {
-  border: 1px solid #bcc9ac;
+  border: 1px solid var(--line);
   border-radius: 10px;
-  background: #faf9f2;
+  background: var(--surface);
   margin: 25px 0;
   overflow: hidden;
 }
@@ -258,8 +241,8 @@ h1 em {
 .suite-badge {
   display: inline-block;
   font: 10px/1.8 monospace;
-  color: #285b42;
-  background: #e5efd9;
+  color: var(--accent);
+  background: var(--mint-soft);
   border-radius: 20px;
   padding: 5px 10px;
   margin-left: 12px;
@@ -272,7 +255,7 @@ h1 em {
 .suite-status {
   font-size: 12px;
   line-height: 1.9;
-  color: #536158;
+  color: var(--muted);
 }
 .suite-rows {
   list-style: none;
@@ -283,10 +266,10 @@ h1 em {
   gap: 10px;
 }
 .suite-rows li {
-  border: 1px solid #cbd5be;
+  border: 1px solid var(--line);
   border-radius: 7px;
   padding: 14px;
-  background: #eef3e6;
+  background: var(--surface-alt);
 }
 .suite-rows strong,
 .suite-rows span {
@@ -294,26 +277,26 @@ h1 em {
 }
 .suite-rows strong {
   font: 12px/1.7 monospace;
-  color: #285b42;
+  color: var(--accent);
 }
 .suite-rows span {
   font-size: 11px;
   line-height: 1.85;
   margin-top: 8px;
-  color: #536158;
+  color: var(--muted);
 }
 .suite-rows .fail {
-  background: #f9e7df;
+  background: var(--error-surface);
 }
 .suite-rows .fail strong {
-  color: #8f3a28;
+  color: var(--error-text);
 }
 .suite-run {
   border: 0;
   border-radius: 22px;
   padding: 11px 17px;
-  background: #172b24;
-  color: #d7ff3f;
+  background: var(--ink-panel);
+  color: var(--yellow);
   font-size: 12px;
   min-height: 40px;
 }
@@ -376,9 +359,6 @@ h1 em {
 .allocation-intro {
   padding: 18px 0 15px;
 }
-.allocation-nav {
-  padding-bottom: 15px;
-}
 .allocation-intro h1 {
   font-size: clamp(35px, 4.1vw, 52px);
 }
@@ -387,13 +367,13 @@ h1 em {
   margin: 14px auto 4px;
 }
 .advanced-controls {
-  border-top: 1px solid #4a6048;
+  border-top: 1px solid var(--panel-line);
   margin-top: 18px;
   padding: 12px 0;
 }
 .advanced-controls summary {
   font-size: 12px;
-  color: #c7d5b9;
+  color: var(--panel-muted);
   cursor: pointer;
   min-height: 30px;
 }
@@ -406,12 +386,6 @@ h1 em {
 @media (max-width: 700px) {
   .chart-wrap svg {
     margin-left: 0;
-  }
-  .allocation-nav {
-    gap: 12px 17px;
-  }
-  .allocation-nav a:not(.brand) {
-    font-size: 11px;
   }
 }
 

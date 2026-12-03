@@ -4,24 +4,38 @@
     <base href="../">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>JoSAA vacancy chains · Sharvina Srivastava · Your Catalyst</title>
+    <title>JoSAA vacancy chains · Sharvina · Your Catalyst</title>
     <meta
       name="description"
       content="A populated, interactive matching demonstration: compare Float, Freeze and Slide under the same withdrawal. Inspect fixture checks, source code and conditional Python audit evidence."
     />
     <link rel="icon" href="site/assets/mark.svg" />
-    <link rel="stylesheet" href="allocation/style.css?v=6a80139a1e" />
-    <script type="module" src="allocation/app.mjs?v=6a80139a1e"></script>
+    <link rel="stylesheet" href="allocation/style.css?v=palette-1" />
+    <script type="module" src="allocation/app.mjs?v=palette-1"></script>
+    <meta name="theme-color" content="#faf8f2" />
+    <script src="/theme.js?v=palette-1"></script>
+    <link rel="stylesheet" href="/lab-theme.css?v=palette-1" />
   </head>
   <body>
-    <main class="allocation-shell">
-      <nav class="allocation-nav" aria-label="Lab navigation">
-        <a class="brand" href="https://yourcatalyst.in/">✳ YOUR CATALYST</a>
-        <a href="#checks">Invariant suite ↓</a>
-        <a href="experiments/">Finance notebook</a>
+    <a class="lab-skip skip" href="web/#main">Skip to the simulator</a>
+    <header class="lab-header">
+      <a class="site-wordmark" href="https://yourcatalyst.in/">
+        <span class="site-mark" aria-hidden="true">✳</span> Your Catalyst
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="https://yourcatalyst.in/projects/">Projects</a>
+        <a href="/experiments/">Finance notebook</a>
+        <a href="/experiments/learn.html">Maths &amp; code</a>
+        <a href="/" aria-current="page">JoSAA simulator</a>
+        <a href="https://thetarocks.github.io/organic-reaction-atlas/">Organic Reaction Atlas</a>
         <a href="https://yourcatalyst.in/aboutme/">About me</a>
         <a href="https://github.com/thetarocks/catalyst-lab">GitHub ↗</a>
       </nav>
+      <button class="theme-toggle" type="button" aria-pressed="false" hidden>
+        <span class="theme-icon" aria-hidden="true"></span> Dark mode
+      </button>
+    </header>
+    <main class="allocation-shell" id="main">
       <header class="allocation-intro">
         <p class="eyebrow">
           MATCHING &amp; MULTI-ROUND DECISIONS / SYNTHETIC TEACHING MODEL
@@ -39,9 +53,10 @@
         </div>
         <p class="author">
           Research portfolio by
-          <a href="https://yourcatalyst.in/aboutme/">Sharvina Srivastava</a> ·
+          <a href="https://yourcatalyst.in/aboutme/">Sharvina</a> ·
           <a href="https://yourcatalyst.in/aboutme/#contributions">Research &amp; development record ↗</a>
         </p>
+        <a class="section-link" href="web/#checks">Invariant suite ↓</a>
       </header>
       <section class="workbench" aria-labelledby="chain-title">
         <p class="eyebrow">
@@ -93,7 +108,7 @@
             role="img"
             aria-label="Seat assignments and applicant movement across two rounds"
           >
-            <text x="30" y="50" fill="#f4f1e9">
+            <text x="30" y="50" fill="var(--on-panel)">
               Initial allocation: A → P1, B → P2, C → P3.
             </text>
           </svg>
@@ -216,12 +231,10 @@
           >
         </p>
       </section>
-      <footer class="allocation-footer">
-        Sharvina Srivastava / Your Catalyst ·
-        <a href="experiments/"
-          >Explore six finance &amp; economics experiments →</a
-        >
-      </footer>
     </main>
+    <footer class="lab-footer">
+      <span><strong>Your Catalyst</strong> · Built by <a href="https://yourcatalyst.in/aboutme/">Sharvina</a></span>
+      <a href="https://yourcatalyst.in/aboutme/#contributions">Research &amp; development ↗</a>
+    </footer>
   </body>
 </html>

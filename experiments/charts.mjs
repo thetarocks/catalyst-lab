@@ -1,12 +1,12 @@
 export const colors = [
-  "#286044",
-  "#b05232",
-  "#436baa",
-  "#8d6b13",
-  "#805196",
-  "#367d86",
-  "#78634a",
-  "#ac4676",
+  "var(--series-1)",
+  "var(--series-2)",
+  "var(--series-3)",
+  "var(--series-4)",
+  "var(--series-5)",
+  "var(--series-6)",
+  "var(--series-7)",
+  "var(--series-8)",
 ];
 const esc = (s) =>
   String(s).replace(
@@ -48,12 +48,12 @@ export function chart(c, index) {
     bottom = 62,
     px = (x) => left + ((x - minX) / (maxX - minX)) * (W - left - right),
     py = (y) => H - bottom - ((y - minY) / (maxY - minY)) * (H - top - bottom);
-  let svg = `<svg viewBox="0 0 ${W} ${H}" data-min-x="${minX}" data-max-x="${maxX}" data-min-y="${minY}" data-max-y="${maxY}" role="img" aria-labelledby="chart-title-${index} chart-desc-${index}"><title id="chart-title-${index}">${esc(c.title)}</title><desc id="chart-desc-${index}">${esc(c.x)} versus ${esc(c.y)}. Inspect with the slider below, or read the full data table.</desc><defs><linearGradient id="plot-fill-${index}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8eac74" stop-opacity=".23"/><stop offset="1" stop-color="#8eac74" stop-opacity="0"/></linearGradient><clipPath id="plot-clip-${index}"><rect x="${left - 8}" y="${top - 8}" width="${W - left - right + 16}" height="${H - top - bottom + 16}"/></clipPath></defs>`;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" data-min-x="${minX}" data-max-x="${maxX}" data-min-y="${minY}" data-max-y="${maxY}" role="img" aria-labelledby="chart-title-${index} chart-desc-${index}"><title id="chart-title-${index}">${esc(c.title)}</title><desc id="chart-desc-${index}">${esc(c.x)} versus ${esc(c.y)}. Inspect with the slider below, or read the full data table.</desc><defs><linearGradient id="plot-fill-${index}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--structural-accent)" stop-opacity=".23"/><stop offset="1" stop-color="var(--structural-accent)" stop-opacity="0"/></linearGradient><clipPath id="plot-clip-${index}"><rect x="${left - 8}" y="${top - 8}" width="${W - left - right + 16}" height="${H - top - bottom + 16}"/></clipPath></defs>`;
   for (let i = 0; i <= 4; i++) {
     const v = minY + ((maxY - minY) * i) / 4,
       y = py(v),
       x = minX + ((maxX - minX) * i) / 4;
-    svg += `<line x1="${left}" x2="${W - right}" y1="${y}" y2="${y}" stroke="#d9ddcf" stroke-dasharray="2 5"/><text x="${left - 12}" y="${y + 4}" text-anchor="end" font-size="11" fill="#536158">${fmt(c.kind === "histogram" ? Math.round(v) : v)}</text><text x="${px(x)}" y="${H - 39}" text-anchor="middle" font-size="11" fill="#536158">${fmt(x)}</text>`;
+    svg += `<line x1="${left}" x2="${W - right}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-dasharray="2 5"/><text x="${left - 12}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${fmt(c.kind === "histogram" ? Math.round(v) : v)}</text><text x="${px(x)}" y="${H - 39}" text-anchor="middle" font-size="11" fill="var(--muted)">${fmt(x)}</text>`;
   }
   svg += `<g clip-path="url(#plot-clip-${index})">`;
   c.series.forEach((s, i) => {
@@ -81,7 +81,7 @@ export function chart(c, index) {
     }
     svg += "</g>";
   });
-  svg += `</g><g class="chart-cursor" visibility="hidden" aria-hidden="true"><line x1="${left}" x2="${left}" y1="${top}" y2="${H - bottom}" stroke="#536158" stroke-dasharray="3 4"/><g class="cursor-points"></g></g><text x="${(W + left - right) / 2}" y="${H - 9}" text-anchor="middle" font-size="12" fill="#536158">${esc(c.x)}</text><text x="17" y="${(H - bottom + top) / 2}" text-anchor="middle" transform="rotate(-90 17 ${(H - bottom + top) / 2})" font-size="11" fill="#536158">${esc(c.y)}</text></svg>`;
+  svg += `</g><g class="chart-cursor" visibility="hidden" aria-hidden="true"><line x1="${left}" x2="${left}" y1="${top}" y2="${H - bottom}" stroke="var(--muted)" stroke-dasharray="3 4"/><g class="cursor-points"></g></g><text x="${(W + left - right) / 2}" y="${H - 9}" text-anchor="middle" font-size="12" fill="var(--muted)">${esc(c.x)}</text><text x="17" y="${(H - bottom + top) / 2}" text-anchor="middle" transform="rotate(-90 17 ${(H - bottom + top) / 2})" font-size="11" fill="var(--muted)">${esc(c.y)}</text></svg>`;
   return `<figure class="chart interactive-chart" data-chart="${index}"><div class="chart-heading"><span class="plot-number">FIG. ${String(index + 1).padStart(2, "0")}</span><span class="plot-kind">${c.kind === "histogram" ? "DISTRIBUTION" : c.series.some((s) => s.scatter && s.points.length > 1) ? "SCENARIO SPACE" : "TRACE"}</span></div><h3>${esc(c.title)}</h3>${c.notice ? `<p class="chart-notice">${esc(c.notice)}</p>` : ""}<div class="legend" role="group" aria-label="Visible series for ${esc(c.title)}">${c.series.map((s, i) => `<button type="button" data-toggle-series="${i}" aria-pressed="true"><i style="background:${colors[i % colors.length]}"></i>${esc(s.name)}</button>`).join("")}</div><div class="plot-scroll" tabindex="0" role="region" aria-label="${esc(c.title)} — scrollable chart">${svg}</div><div class="chart-readout" aria-live="off">Hover or tap to inspect. Use the slider below for keyboard control.</div><label class="probe-label" for="probe-${index}">Inspect chart position <span>${esc(c.x)}</span></label><input class="chart-probe" id="probe-${index}" type="range" min="0" max="1000" step="1" value="500" aria-label="Inspect ${esc(c.title)}"><p class="chart-hint">Tap a series name to show or hide it. On a small screen, swipe the plot to see its full axes.</p><details><summary>Read chart data (${all.length.toLocaleString()} points)</summary><div class="chart-data"><table><thead><tr><th>Series</th><th>${esc(c.x)}</th><th>${esc(c.y)}</th></tr></thead><tbody>${c.series.map((s) => s.points.map(([x, y]) => `<tr><th scope="row">${esc(s.name)}</th><td>${fmt(x)}</td><td>${fmt(y)}</td></tr>`).join("")).join("")}</tbody></table></div></details></figure>`;
 }
 export function chartShapes(root) {
@@ -150,7 +150,7 @@ export function mountCharts(root, charts, previous = new Map()) {
       cursor.querySelector(".cursor-points").innerHTML = values
         .map(
           (v) =>
-            `<circle cx="${px(v.x)}" cy="${py(v.y)}" r="5" fill="${v.color}" stroke="#fffdf7" stroke-width="2"/>`,
+            `<circle cx="${px(v.x)}" cy="${py(v.y)}" r="5" fill="${v.color}" stroke="var(--surface)" stroke-width="2"/>`,
         )
         .join("");
       readout.innerHTML = `<span class="readout-label">NEAREST SAMPLES · ${esc(c.y)}</span>${values.map((v) => `<span><i style="background:${v.color}"></i><strong>${esc(v.name)}</strong> ${fmt(v.y)} <small>at ${fmt(v.x)}</small></span>`).join("")}`;

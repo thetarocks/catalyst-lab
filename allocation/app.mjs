@@ -12,17 +12,17 @@ function mobileDiagram(result) {
       .map((p) => {
         const who = world.allocations[p].join(", ") || "Vacant",
           empty = who === "Vacant";
-        return `<rect x="${x(p) - 47}" y="${y - 27}" width="94" height="58" rx="7" fill="${empty ? "#263e32" : "#e9efd9"}" stroke="#718567"/><g fill="${empty ? "#d1ddc3" : "#172b24"}" text-anchor="middle" font-size="12"><text x="${x(p)}" y="${y - 5}">${p} · ${programs[p].institute}</text><text x="${x(p)}" y="${y + 16}">${empty ? "Vacant" : "Applicant " + who}</text></g>`;
+        return `<rect x="${x(p) - 47}" y="${y - 27}" width="94" height="58" rx="7" fill="${empty ? "var(--panel-surface)" : "var(--plot-paper)"}" stroke="var(--panel-line)"/><g fill="${empty ? "var(--panel-muted)" : "var(--fixed-ink)"}" text-anchor="middle" font-size="12"><text x="${x(p)}" y="${y - 5}">${p} · ${programs[p].institute}</text><text x="${x(p)}" y="${y + 16}">${empty ? "Vacant" : "Applicant " + who}</text></g>`;
       })
       .join("");
   const paths = ["A", "B", "C"]
     .filter((id) => result.second.matches[id])
     .map(
       (id) =>
-        `<path class="chain-path" d="M${x(result.first.matches[id])} 108 C${x(result.first.matches[id])} 155 ${x(result.second.matches[id])} 178 ${x(result.second.matches[id])} 232" fill="none" stroke="${id === "B" ? "#d7ff3f" : id === "C" ? "#72cbb1" : "#8f9f83"}" stroke-width="${id === "B" ? 3 : 2}"/>`,
+        `<path class="chain-path" d="M${x(result.first.matches[id])} 108 C${x(result.first.matches[id])} 155 ${x(result.second.matches[id])} 178 ${x(result.second.matches[id])} 232" fill="none" stroke="${id === "B" ? "var(--yellow)" : id === "C" ? "#8be2c9" : "var(--panel-line)"}" stroke-width="${id === "B" ? 3 : 2}"/>`,
     )
     .join("");
-  return `<title>Round one above round two under ${result.action}; lines follow applicants</title><g font-family="Arial,sans-serif">${paths}<text x="13" y="20" fill="#c7d5b9" font-size="11">ROUND 1 / TENTATIVE SEATS</text>${boxes(result.first, 77)}${boxes(result.second, 259)}<text x="13" y="321" fill="#c7d5b9" font-size="11">ROUND 2 / ${result.action}</text></g>`;
+  return `<title>Round one above round two under ${result.action}; lines follow applicants</title><g font-family="Arial,sans-serif">${paths}<text x="13" y="20" fill="var(--panel-muted)" font-size="11">ROUND 1 / TENTATIVE SEATS</text>${boxes(result.first, 77)}${boxes(result.second, 259)}<text x="13" y="321" fill="var(--panel-muted)" font-size="11">ROUND 2 / ${result.action}</text></g>`;
 }
 
 function diagram(result) {
@@ -33,7 +33,7 @@ function diagram(result) {
     ids
       .map(
         (p) =>
-          `<rect x="${x}" y="${y(p) - 28}" width="234" height="58" rx="9" fill="${occupant(world, p) === "Vacant" ? "#263e32" : "#e9efd9"}" stroke="#718567"/><text x="${x + 15}" y="${y(p) - 4}" fill="${occupant(world, p) === "Vacant" ? "#d1ddc3" : "#172b24"}" font-size="14">${p} · ${programs[p].institute}</text><text x="${x + 15}" y="${y(p) + 17}" fill="${occupant(world, p) === "Vacant" ? "#d1ddc3" : "#172b24"}" font-size="15">${occupant(world, p) === "Vacant" ? "Vacant seat" : "Applicant " + occupant(world, p)}</text>`,
+          `<rect x="${x}" y="${y(p) - 28}" width="234" height="58" rx="9" fill="${occupant(world, p) === "Vacant" ? "var(--panel-surface)" : "var(--plot-paper)"}" stroke="var(--panel-line)"/><text x="${x + 15}" y="${y(p) - 4}" fill="${occupant(world, p) === "Vacant" ? "var(--panel-muted)" : "var(--fixed-ink)"}" font-size="14">${p} · ${programs[p].institute}</text><text x="${x + 15}" y="${y(p) + 17}" fill="${occupant(world, p) === "Vacant" ? "var(--panel-muted)" : "var(--fixed-ink)"}" font-size="15">${occupant(world, p) === "Vacant" ? "Vacant seat" : "Applicant " + occupant(world, p)}</text>`,
       )
       .join("");
   const lines = ["A", "B", "C"]
@@ -41,10 +41,10 @@ function diagram(result) {
     .map((id) => {
       const from = y(result.first.matches[id]),
         to = y(result.second.matches[id]);
-      return `<path class="chain-path" d="M266 ${from} C360 ${from} 455 ${to} 549 ${to}" fill="none" stroke="${id === "B" ? "#d7ff3f" : id === "C" ? "#72cbb1" : "#8f9f83"}" stroke-width="${id === "B" ? 4 : 2}"/>`;
+      return `<path class="chain-path" d="M266 ${from} C360 ${from} 455 ${to} 549 ${to}" fill="none" stroke="${id === "B" ? "var(--yellow)" : id === "C" ? "#8be2c9" : "var(--panel-line)"}" stroke-width="${id === "B" ? 4 : 2}"/>`;
     })
     .join("");
-  return `<title>Round one and round two seat assignments under ${result.action}</title><g font-family="Arial,sans-serif"><text x="32" y="20" fill="#c7d5b9" font-size="12">ROUND 1 / TENTATIVE SEATS</text><text x="552" y="20" fill="#c7d5b9" font-size="12">ROUND 2 / ${result.action}</text>${lines}${boxes(result.first, 32)}${boxes(result.second, 552)}</g>`;
+  return `<title>Round one and round two seat assignments under ${result.action}</title><g font-family="Arial,sans-serif"><text x="32" y="20" fill="var(--panel-muted)" font-size="12">ROUND 1 / TENTATIVE SEATS</text><text x="552" y="20" fill="var(--panel-muted)" font-size="12">ROUND 2 / ${result.action}</text>${lines}${boxes(result.first, 32)}${boxes(result.second, 552)}</g>`;
 }
 function draw() {
   const result = scenario({

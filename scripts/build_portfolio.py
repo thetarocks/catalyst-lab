@@ -48,7 +48,7 @@ research=research[:start]+dao_card+da_card+research[second_end:]
 research=research.replace('FEATURED AUDITS / READ THE RESULT, THEN INSPECT IT','TWO FLAGSHIP PROJECTS / GOVERNANCE + ALLOCATION')
 finance='<section id="computational-lab" class="research-section"><p class="research-eyebrow">ONE COMPUTATIONAL LABORATORY / SIX ESTABLISHED MODELS</p><h2>Learn the mechanism.<br><em>Then stress-test it.</em></h2><p class="research-lede">An educational companion to the two research projects: six implementations of established finance and economics models, with synthetic inputs, seeded runs and shared numerical checks. These are not six original research papers.</p>'+finance.replace('03 / FINANCE &amp; ECONOMICS NOTEBOOK','LAB PREVIEW / MARKET MICROSTRUCTURE')+'</section>'
 ssrn='https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7103878'
-overview=f'''<section class="quick-path" id="overview" aria-labelledby="overview-title"><div class="quick-header"><p class="research-eyebrow">SHARVINA SRIVASTAVA / THE 60-SECOND PATH</p><h2 id="overview-title">Two questions.<br><em>Evidence you can open.</em></h2><p>I study how rules distribute access and influence, from DAO votes to India’s admissions counselling.</p></div><div class="quick-results"><article><span>01 / DAO GOVERNANCE</span><h3>4 of 15 outcomes changed.</h3><p>The preprint reweights observed votes by square root. It holds behaviour fixed; it does not predict what voters would do under new rules.</p><a href="{ssrn}">Read the original SSRN preprint ↗</a></article><article><span>02 / MULTI-ROUND ALLOCATION</span><h3>One tier lost in 50/50 paired trials.</h3><p>Early Freeze forfeited an upgrade for one selected synthetic applicant. Repeated withdrawal scenarios make this a conditional finding, not a student-wide regret rate.</p><a href="evidence/josaa-dynamic.json">Inspect every paired result ↗</a></article><article><span>ONE ENGINEERING CHALLENGE</span><h3>A seat assigned. A match missing.</h3><p>A displacement could update a program’s list without updating the winner’s own state. A regression test now checks both records and the displaced applicant.</p><a href="{repo}/blob/main/tests/test_da.py">Open the regression test ↗</a></article></div><nav class="quick-nav" aria-label="Portfolio reading path"><a href="#research">Explore the two projects ↓</a><a href="/aboutme/#contributions">Who did what ↗</a><a href="#validation">Review &amp; limitations ↓</a><a href="#computational-lab">Six-model teaching lab ↓</a></nav></section>'''
+overview=f'''<section class="quick-path" id="overview" aria-labelledby="overview-title"><div class="quick-header"><p class="research-eyebrow">SHARVINA / THE 60-SECOND PATH</p><h2 id="overview-title">Two questions.<br><em>Evidence you can open.</em></h2><p>I study how rules distribute access and influence, from DAO votes to India’s admissions counselling.</p></div><div class="quick-results"><article><span>01 / DAO GOVERNANCE</span><h3>4 of 15 outcomes changed.</h3><p>The preprint reweights observed votes by square root. It holds behaviour fixed; it does not predict what voters would do under new rules.</p><a href="{ssrn}">Read the original SSRN preprint ↗</a></article><article><span>02 / MULTI-ROUND ALLOCATION</span><h3>One tier lost in 50/50 paired trials.</h3><p>Early Freeze forfeited an upgrade for one selected synthetic applicant. Repeated withdrawal scenarios make this a conditional finding, not a student-wide regret rate.</p><a href="evidence/josaa-dynamic.json">Inspect every paired result ↗</a></article><article><span>ONE ENGINEERING CHALLENGE</span><h3>A seat assigned. A match missing.</h3><p>A displacement could update a program’s list without updating the winner’s own state. A regression test now checks both records and the displaced applicant.</p><a href="{repo}/blob/main/tests/test_da.py">Open the regression test ↗</a></article></div><nav class="quick-nav" aria-label="Portfolio reading path"><a href="#research">Explore the two projects ↓</a><a href="/aboutme/#contributions">Who did what ↗</a><a href="#validation">Review &amp; limitations ↓</a><a href="#computational-lab">Six-model teaching lab ↓</a></nav></section>'''
 validation=f'''<section class="evidence-ledger architecture-section" id="validation"><p class="research-eyebrow">RESEARCH DEVELOPMENT / WHAT CHANGED + WHAT IS VERIFIED</p><h2>The objections<br><em>became the next question.</em></h2><div class="architecture-grid"><article><span>DAO / START → CHALLENGE → FOLLOW-UP</span><h3>Reweighting is only the start.</h3><p>Sharvina’s initial line of inquiry was quadratic voting. The preprint compared outcomes with observed votes held fixed. In editorial feedback on a rejected submission, an editor questioned the novelty of changed outcomes and noted that capital concentration could respond to new voting rules.</p><p>That objection prompted the Sybil follow-up: what happens when one balance is split among identities? The equal-split model isolates one response; it still does not model endogenous concentration or actual voter behaviour.</p><a href="https://github.com/thetarocks/dao-sybil-resilience">Follow the analytical extension ↗</a></article><article><span>JoSAA / MOTIVATION → MODEL → BOUNDARY</span><h3>Fair in which round?</h3><p>Living in India amid the JEE admissions race made Sharvina curious about counselling fairness. The project connects matching theory to explicit quota rules and Freeze, Float and Slide decisions.</p><p>The distinction that matters: single-round DSIC is established theory; it does not settle the consequences of an irreversible action when later vacancies appear. The synthetic audit explores that narrower question, without claiming to validate official JoSAA outcomes.</p><a href="artifacts/josaa-technical-note.pdf">Read method, results &amp; limitations ↗</a></article><article><span>VALIDATION / EVIDENCE STATUS</span><h3>Preprint ≠ peer review.</h3><p><strong>Public:</strong> SSRN working paper, source histories, benchmark JSON and automated checks. The hosted technical notes are project documentation.</p><p><strong>Author-reported:</strong> editorial feedback and rejection, paraphrased here from private correspondence. The correspondence is not published for independent verification; the feedback is not an endorsement.</p><p>No independently verified user study, external replication or peer-reviewed acceptance is presented. Internal tests support reproducibility, not external validation.</p><a href="{repo}/actions/workflows/validate.yml">Inspect internal CI ↗</a></article></div></section>'''
 contributions=f'''<section class="architecture-section" id="contributions"><p class="research-eyebrow">RESEARCH &amp; DEVELOPMENT RECORD</p><h2>My questions.<br><em>A visible development record.</em></h2><div class="architecture-grid"><article><h3>Research by Sharvina</h3><p>I researched and wrote the DAO preprint and pursued the Sybil follow-up after editorial criticism. For JoSAA, I developed the original matching and multi-round audit project to explore counselling fairness. The original repository history records the engine, quota, data and audit work.</p><a href="{repo}/commits/main/">JoSAA development history ↗</a></article><article><h3>Computational tools</h3><p>The portfolio includes six educational finance models, an allocation teaching interface, an invariant inspector and reproducible benchmark records. The code links show the kernels, numerical checks and implementation changes behind each result.</p></article><article><h3>Analysis &amp; writing boundaries</h3><p>The SSRN preprint is my research writing. The maths/code guide and technical notes explain the models, checks and interpretation. Published audit results are tied to inspectable code and synthetic inputs; they are empirical checks within stated assumptions, not new mathematical proofs.</p><a href="{repo}/blob/main/docs/contributions.md">Full source and contribution map ↗</a></article></div></section>'''
 
@@ -79,33 +79,81 @@ def enrich(raw):
   raw=re.sub(pattern,lambda m:m.group(1)+extra+m.group(2),raw,count=1,flags=re.S)
  return raw
 
-def wrap(raw,title,depth=0,interactive=False):
- version=hashlib.sha256((site/'assets/site.mjs').read_bytes()+(site/'assets/site.css').read_bytes()).hexdigest()[:10]
- raw=raw.replace('<!-- wp:html -->','').replace('<!-- /wp:html -->','')
- raw=raw.replace('</header>','</header><p class="identity-strip">Projects by <a href="/aboutme/">Sharvina Srivastava</a> · Algorithms, markets &amp; governance</p>',1)
- if depth==0:
-  raw=raw.replace('width: 100vw;','width: 100%;').replace('left: 50%;','left: 0;').replace('margin-left: -50vw;','margin: 0;').replace('margin-right: -50vw;','')
+def portfolio_header(prefix, current):
+ links = [
+  ('Projects', prefix+'projects/'),
+  ('Finance notebook', lab+'/experiments/'),
+  ('Organic Reaction Atlas', 'https://thetarocks.github.io/organic-reaction-atlas/'),
+  ('About me', prefix+'aboutme/'),
+  ('GitHub ↗', 'https://github.com/thetarocks'),
+ ]
+ items = []
+ for label, href in links:
+  active = ' aria-current="page"' if current == label else ''
+  items.append(f'<a href="{href}"{active}>{label}</a>')
+ home = ' aria-current="page"' if current == 'Home' else ''
+ return f'''<header class="site-header">
+  <a class="site-wordmark" href="{prefix}"{home}><span class="site-mark" aria-hidden="true">✳</span> Your Catalyst</a>
+  <nav class="site-nav" aria-label="Main navigation">{"".join(items)}</nav>
+  <button class="theme-toggle" type="button" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true"></span> Dark mode</button>
+ </header>'''
+
+def project_theme(raw):
+ raw=re.sub(r'^\s*<div[^>]*>', '<div class="site-projects">', raw, count=1)
+ raw=re.sub(r'(<section)(\s+style="\s*)background: #172b24;', r'\1 class="site-hero projects-hero"\2background: var(--hero-background);', raw, count=1)
+ raw=raw.replace('<article class="research-card">','<article class="research-card governance-card">',1)
+ raw=raw.replace('<article class="research-card">','<article class="research-card allocation-card">',1)
+ raw=raw.replace('<article style="flex: 1 1 400px; min-width: 0; margin-bottom: 25px">','<article class="experiment-card">')
+ raw=re.sub(r'background: #d7ff3f;(\s*)color: #172b24',r'background: var(--yellow);\1color: var(--fixed-ink)',raw)
+ for before, after in (
+  ('background: #172b24', 'background: var(--ink-panel)'),
+  ('#172b24', 'var(--ink)'), ('#f4f1e9', 'var(--on-panel)'),
+  ('#d7ff3f', 'var(--yellow)'), ('#536158', 'var(--muted)'),
+  ('#c3cdbc', 'var(--panel-muted)'), ('#bbc9b2', 'var(--panel-muted)'),
+  ('#ced2c4', 'var(--line)'),
+ ):
+  raw=raw.replace(before,after)
+ return raw
+
+def wrap(raw, title, depth=0):
+ assets=site/'assets'
+ version=hashlib.sha256(b''.join((assets/name).read_bytes() for name in ('site.mjs','site.css','theme.js'))).hexdigest()[:10]
  prefix='../'*depth or './'
+ current=title if depth else 'Home'
+ raw=raw.replace('<!-- wp:html -->','').replace('<!-- /wp:html -->','')
+ raw=re.sub(r'<header\b[^>]*>.*?</header>|<footer\b[^>]*>.*?</footer>', '', raw, flags=re.S)
+ if current=='Projects':
+  raw=project_theme(raw)
+ identity=f'<p class="identity-strip">Projects by <a href="{prefix}aboutme/">Sharvina</a> · Algorithms, markets &amp; governance</p>'
+ raw=re.sub(r'<div class="(?:compact-home|site-projects|site-about)">',lambda m: m[0]+identity,raw,count=1)
  raw=raw.replace('src="https://lab.yourcatalyst.in/experiments/assets/',f'src="{prefix}assets/illustrations/')
- raw=re.sub(r'>Maths &(?:amp;)? code</a', '>Finance notebook</a', raw, count=1).replace('href="https://lab.yourcatalyst.in/experiments/learn.html"','href="https://lab.yourcatalyst.in/experiments/"',1)
- for page in ['aboutme','projects']:
-  raw=raw.replace(f'href="/{page}/#',f'href="{prefix}{page}/#')
- for old,new in [('href="/"',f'href="{prefix}"'),('href="/projects/"',f'href="{prefix}projects/"'),('href="/aboutme/"',f'href="{prefix}aboutme/"')]:raw=raw.replace(old,new)
- for folder in ['artifacts','evidence']:
+ raw=re.sub(r'href="/(projects|aboutme)/',lambda m: f'href="{prefix}{m[1]}/',raw)
+ raw=raw.replace('href="/"',f'href="{prefix}"')
+ for folder in ('artifacts','evidence'):
   raw=raw.replace(f'href="{folder}/',f'href="{prefix}{folder}/')
- return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Quantitative mechanism design and market audits. Reproducible matching, governance and finance experiments with explicit assumptions, source code and benchmark evidence."><meta name="theme-color" content="#172b24"><title>{title} · Your Catalyst</title><link rel="icon" href="{prefix}assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}assets/site.css?v={version}"><link rel="stylesheet" href="{prefix}assets/allocation/suite.css"><script type="module" src="{prefix}assets/site.mjs?v={version}"></script></head><body><a class="skip-link" href="#page-content">Skip to content</a><main id="page-content">{raw}</main></body></html>'''
+ return f'''<!doctype html><html lang="en"><head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="description" content="Quantitative mechanism design and market audits. Reproducible matching, governance and finance experiments with explicit assumptions, source code and benchmark evidence.">
+ <meta name="theme-color" content="#faf8f2"><title>{title} · Your Catalyst</title>
+ <link rel="icon" href="{prefix}assets/mark.svg" type="image/svg+xml">
+ <script src="{prefix}assets/theme.js?v={version}"></script>
+ <link rel="stylesheet" href="{prefix}assets/site.css?v={version}">
+ <link rel="stylesheet" href="{prefix}assets/allocation/suite.css?v={version}">
+ <script type="module" src="{prefix}assets/site.mjs?v={version}"></script>
+ </head><body><a class="skip-link" href="#page-content">Skip to content</a>
+ {portfolio_header(prefix,current)}
+ <main id="page-content">{raw}</main>
+ <footer class="site-footer"><span>Your Catalyst</span><a href="{repo}">Open the source ↗</a><span>Synthetic models. Explicit assumptions.</span></footer>
+ <script data-goatcounter="https://thetarocks.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+ </body></html>'''
+
 # Keep the homepage a concise index; full project methods remain on Projects.
-legacy_front=(r/'wordpress/front-page.html').read_text()
-home_header=re.search(r'<header\b.*?</header>',legacy_front,re.S).group(0)
-home_footer=re.search(r'<footer\b.*?</footer>',legacy_front,re.S).group(0)
 front=(r/'scripts/templates/home.html').read_text()
-for token,value in [('header',home_header),('footer',home_footer),('sybil',mini_sybil),('allocation',mini_da)]:
+for token,value in [('sybil',mini_sybil),('allocation',mini_da)]:
  front=front.replace('{{'+token+'}}',value)
-(site/'index.html').write_text(wrap(front,'Quantitative mechanism design & market audits',interactive=True))
+(site/'index.html').write_text(wrap(front,'Quantitative mechanism design & market audits'))
 projects=(r/'wordpress/projects.blocks.html').read_text();pos=re.search(r'<section\s+id="experiments"',projects).start();projects=projects[:pos]+overview+research+validation+finance+projects[pos:];projects=enrich(projects)
-(site/'projects/index.html').write_text(wrap(projects,'Projects',1,True))
-about=(r/'wordpress/about.blocks.html').read_text();(site/'aboutme/index.html').write_text(wrap(about,'About me',1))
-(site/'assets/mark.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#172b24"/><text x="32" y="46" text-anchor="middle" fill="#d7ff3f" font-size="49">✳</text></svg>')
+(site/'projects/index.html').write_text(wrap(projects,'Projects',1))
 # Record exactly what can be reproduced from the existing public DAO summaries.
 source=r/'evidence/dao-source-summary.py'
 import ast,math
@@ -117,8 +165,5 @@ for row in pairs:
 evidence={'scope':'Reconstruction from four hard-coded published W/G summary pairs. This verifies algebraic consistency, not raw-ballot provenance or a real attack.','source_url':'https://github.com/thetarocks/dao-sybil-resilience/blob/main/run_sybil_pipeline.py','source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'condition':'(sqrt(k)-1)*W > G','cases':pairs}
 (site/'evidence/sybil-boundaries.json').write_text(json.dumps(evidence,indent=2)+'\n')
 # Plain-voice About: motivation and next steps, without invented feedback or endorsements.
-old_about=(r/'wordpress/about.blocks.html').read_text()
-header=re.search(r'<header\b.*?</header>',old_about,re.S).group(0)
-footer=re.search(r'<footer\b.*?</footer>',old_about,re.S).group(0)
-about=f'''<div style="background:#f4f1e9;color:#172b24;font-family:Arial,sans-serif;min-height:100vh;line-height:1.8">{header}<div style="max-width:1180px;margin:auto;padding:40px 5% 70px"><p class="research-eyebrow">ABOUT ME / A RESEARCH PORTFOLIO</p><h1 style="font:500 clamp(43px,6vw,78px)/1.06 Arial,sans-serif;letter-spacing:-3px;margin:25px 0 40px">Learning by<br><em style="color:#285b42">making rules run.</em></h1><div style="max-width:760px;font-size:17px;line-height:1.95;color:#485b4b"><p>I’m Sharvina Srivastava, a high school student interested in computer science, economics and finance. I got drawn to mechanism design through its parallels with real-life politics: how rules shape representation, access and influence. The JEE admissions race around me also made me curious about how fair counselling rules are. Models gave me a way to make those questions concrete.</p><p>That is the thread between these projects. An admissions rule affects access to a scarce seat. A voting rule changes whose voice carries weight. A market’s matching rule determines the price someone actually pays. I want to make those rules easier to inspect and question.</p><p>My starting point in DAO governance was quadratic voting. Editorial feedback on a rejected submission challenged the assumption that votes and capital concentration would stay fixed under a different rule. That led me to the Sybil follow-up. It taught me to ask how participants might respond to the mechanism, beyond recalculating its immediate outcome.</p><p>Next, I’d like to learn from students and DAO participants about where the models miss their experience. I also want to test richer preferences, archive the governance ballots and add identity costs to the Sybil model. Those are next steps, not completed user studies.</p></div><div class="artifact-links">{chip('Projects','/projects/')}{chip('Finance notebook',lab+'/experiments/')}{chip('DAO preprint on SSRN','https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7103878')}{chip('Source code',repo)}</div><section class="architecture-section" style="margin-top:55px"><p class="research-eyebrow">HOW TO READ THE WORK</p><h2>The model comes<br><em>with its boundaries.</em></h2><div class="architecture-grid"><div><h3>JoSAA</h3><p>Synthetic preferences derived from a sample cutoff table. The single-round result is established theory; the portfolio studies implementation and multi-round counterfactuals.</p></div><div><h3>DAO governance</h3><p>A public SSRN preprint anchors the governance counterfactual. The equal-split Sybil preview is a separate analytical model.</p></div><div><h3>Finance notebook</h3><p>Six established mechanisms, made interactive with seeded inputs, readable explanations, numerical checks and exports.</p></div></div></section></div>{contributions}{validation}{footer}</div>'''
+about=f'''<div class="site-about"><div class="about-content"><div class="about-hero"><p class="research-eyebrow">About me</p><h1>Learning by<br><em>making rules run.</em></h1></div><div class="about-copy"><p>I’m Sharvina, a high school student interested in computer science, economics and finance. I got drawn to mechanism design through its parallels with real-life politics: how rules shape representation, access and influence. The JEE admissions race around me also made me curious about how fair counselling rules are. Models gave me a way to make those questions concrete.</p><p>That is the thread between these projects. An admissions rule affects access to a scarce seat. A voting rule changes whose voice carries weight. A market’s matching rule determines the price someone actually pays. I want to make those rules easier to inspect and question.</p><p>My starting point in DAO governance was quadratic voting. Editorial feedback on a rejected submission challenged the assumption that votes and capital concentration would stay fixed under a different rule. That led me to the Sybil follow-up. It taught me to ask how participants might respond to the mechanism, beyond recalculating its immediate outcome.</p><p>Next, I’d like to learn from students and DAO participants about where the models miss their experience. I also want to test richer preferences, archive the governance ballots and add identity costs to the Sybil model. Those are next steps, not completed user studies.</p></div><div class="artifact-links">{chip('Projects','/projects/')}{chip('Finance notebook',lab+'/experiments/')}{chip('DAO preprint on SSRN','https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7103878')}{chip('Source code',repo)}</div><section class="architecture-section about-topics"><p class="research-eyebrow">HOW TO READ THE WORK</p><h2>The model comes<br><em>with its boundaries.</em></h2><div class="architecture-grid"><div><h3>JoSAA</h3><p>Synthetic preferences derived from a sample cutoff table. The single-round result is established theory; the portfolio studies implementation and multi-round counterfactuals.</p></div><div><h3>DAO governance</h3><p>A public SSRN preprint anchors the governance counterfactual. The equal-split Sybil preview is a separate analytical model.</p></div><div><h3>Finance notebook</h3><p>Six established mechanisms, made interactive with seeded inputs, readable explanations, numerical checks and exports.</p></div></div></section></div>{contributions}{validation}</div>'''
 (site/'aboutme/index.html').write_text(wrap(about,'About me',1))

@@ -1,7 +1,7 @@
 .invariant-panel {
-  border: 1px solid #bcc9ac;
+  border: 1px solid var(--line);
   border-radius: 10px;
-  background: #faf9f2;
+  background: var(--surface);
   margin: 25px 0;
   overflow: hidden;
 }
@@ -15,8 +15,8 @@
 .suite-badge {
   display: inline-block;
   font: 10px/1.8 monospace;
-  color: #285b42;
-  background: #e5efd9;
+  color: var(--accent);
+  background: var(--mint-soft);
   border-radius: 20px;
   padding: 5px 10px;
   margin-left: 12px;
@@ -29,7 +29,7 @@
 .suite-status {
   font-size: 12px;
   line-height: 1.9;
-  color: #536158;
+  color: var(--muted);
 }
 .suite-rows {
   list-style: none;
@@ -40,10 +40,10 @@
   gap: 10px;
 }
 .suite-rows li {
-  border: 1px solid #cbd5be;
+  border: 1px solid var(--line);
   border-radius: 7px;
   padding: 14px;
-  background: #eef3e6;
+  background: var(--surface-alt);
 }
 .suite-rows strong,
 .suite-rows span {
@@ -51,26 +51,26 @@
 }
 .suite-rows strong {
   font: 12px/1.7 monospace;
-  color: #285b42;
+  color: var(--accent);
 }
 .suite-rows span {
   font-size: 11px;
   line-height: 1.85;
   margin-top: 8px;
-  color: #536158;
+  color: var(--muted);
 }
 .suite-rows .fail {
-  background: #f9e7df;
+  background: var(--error-surface);
 }
 .suite-rows .fail strong {
-  color: #8f3a28;
+  color: var(--error-text);
 }
 .suite-run {
   border: 0;
   border-radius: 22px;
   padding: 11px 17px;
-  background: #172b24;
-  color: #d7ff3f;
+  background: var(--ink-panel);
+  color: var(--yellow);
   font-size: 12px;
   min-height: 40px;
 }

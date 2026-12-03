@@ -39,7 +39,7 @@ export function mountQuickPreview(container) {
       path += ` H ${px(cumulative)}`;
     });
     container.querySelector("#quick-plot").innerHTML =
-      `<svg viewBox="0 0 320 100" role="img" aria-label="Execution prices as the order consumes depth. ${result.raw.filled} of ${params.size} shares fill."><line x1="20" x2="300" y1="${py(100)}" y2="${py(100)}" stroke="#b7c6b4" stroke-dasharray="4 4"/><text x="20" y="${Math.max(12, py(100) - 5)}" fill="#647065" font-size="9">$100 midpoint</text><path d="${path}" fill="none" stroke="${side ? "#286044" : "#aa543a"}" stroke-width="2.5" stroke-linejoin="round"/><text x="20" y="95" fill="#647065" font-size="9">0 shares</text><text x="300" y="95" text-anchor="end" fill="#647065" font-size="9">${params.size.toLocaleString()} requested</text></svg>`;
+      `<svg viewBox="0 0 320 100" role="img" aria-label="Execution prices as the order consumes depth. ${result.raw.filled} of ${params.size} shares fill."><line x1="20" x2="300" y1="${py(100)}" y2="${py(100)}" stroke="#9c8abd" stroke-dasharray="4 4"/><text x="20" y="${Math.max(12, py(100) - 5)}" fill="#52436f" font-size="9">$100 midpoint</text><path d="${path}" fill="none" stroke="${side ? "#4e32a6" : "#8f3a28"}" stroke-width="2.5" stroke-linejoin="round"/><text x="20" y="95" fill="#52436f" font-size="9">0 shares</text><text x="300" y="95" text-anchor="end" fill="#52436f" font-size="9">${params.size.toLocaleString()} requested</text></svg>`;
   }
   size.addEventListener("input", update);
   container.querySelectorAll("[data-side]").forEach((button) =>

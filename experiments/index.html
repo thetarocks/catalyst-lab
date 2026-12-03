@@ -7,30 +7,38 @@
       name="description"
       content="Six reproducible experiments in market microstructure, DeFi, derivatives, portfolio risk, financial networks and auction design. Explore the models, inspect assumptions and download results."
     />
-    <meta name="theme-color" content="#172b24" />
     <title>Experiments · Your Catalyst</title>
-    <link rel="stylesheet" href="./style.css" />
-    <link rel="stylesheet" href="./design.css?v=20261021-2" />
-    <link rel="stylesheet" href="./workbench.css?v=20261021-1" />
-    <script type="module" src="./app.mjs?v=20261021-3"></script>
+    <link rel="stylesheet" href="./style.css?v=palette-1" />
+    <link rel="stylesheet" href="./design.css?v=palette-1" />
+    <link rel="stylesheet" href="./workbench.css?v=palette-1" />
+    <script type="module" src="./app.mjs?v=palette-1"></script>
+    <meta name="theme-color" content="#faf8f2" />
+    <script src="/theme.js?v=palette-1"></script>
+    <link rel="stylesheet" href="/lab-theme.css?v=palette-1" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
-      <a class="brand" href="https://yourcatalyst.in"
-        >YOUR CATALYST<span>Sharvina Srivastava’s portfolio</span></a
-      >
-      <nav aria-label="Main">
-        <a href="#">Experiments</a><a href="./learn.html">Maths &amp; code</a
-        ><a href="../">JoSAA lab ↗</a
-        ><a href="https://github.com/thetarocks/catalyst-lab">Source ↗</a>
+    <header class="lab-header">
+      <a class="site-wordmark" href="https://yourcatalyst.in/">
+        <span class="site-mark" aria-hidden="true">✳</span> Your Catalyst
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="https://yourcatalyst.in/projects/">Projects</a>
+        <a href="/experiments/" aria-current="page">Finance notebook</a>
+        <a href="/experiments/learn.html">Maths &amp; code</a>
+        <a href="/">JoSAA simulator</a>
+        <a href="https://thetarocks.github.io/organic-reaction-atlas/">Organic Reaction Atlas</a>
+        <a href="https://yourcatalyst.in/aboutme/">About me</a>
+        <a href="https://github.com/thetarocks/catalyst-lab">GitHub ↗</a>
       </nav>
+      <button class="theme-toggle" type="button" aria-pressed="false" hidden>
+        <span class="theme-icon" aria-hidden="true"></span> Dark mode
+      </button>
     </header>
     <main id="main" tabindex="-1"></main>
-    <footer>
-      <span>Six established models · Reproducible simulations</span
-      ><span>Synthetic models. Explicit assumptions. Reproducible results.</span
-      ><a href="https://yourcatalyst.in/aboutme/#contributions">Research &amp; development ↗</a>
+    <footer class="lab-footer">
+      <span><strong>Your Catalyst</strong> · Built by <a href="https://yourcatalyst.in/aboutme/">Sharvina</a></span>
+      <a href="https://yourcatalyst.in/aboutme/#contributions">Research &amp; development ↗</a>
     </footer>
     <noscript
       ><p>

@@ -1,6 +1,6 @@
 # My contributions, research development and validation
 
-I’m Sharvina Srivastava. This record explains my original research, how my questions developed, and the computational tools included in the portfolio.
+I’m Sharvina. This record explains my original research, how my questions developed, and the computational tools included in the portfolio.
 
 ## My research
 
