@@ -135,7 +135,9 @@ def wrap(raw, title, depth=0):
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <meta name="description" content="Quantitative mechanism design and market audits. Reproducible matching, governance and finance experiments with explicit assumptions, source code and benchmark evidence.">
  <meta name="theme-color" content="#faf8f2"><title>{title} · Your Catalyst</title>
- <link rel="icon" href="{prefix}assets/mark.svg" type="image/svg+xml">
+ <link rel="icon" href="{prefix}favicon.ico?v=catalyst-1" type="image/x-icon" sizes="32x32">
+ <link rel="icon" href="{prefix}assets/mark.svg?v=catalyst-1" type="image/svg+xml" sizes="any">
+ <link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png?v=catalyst-1" sizes="180x180">
  <script src="{prefix}assets/theme.js?v={version}"></script>
  <link rel="stylesheet" href="{prefix}assets/site.css?v={version}">
  <link rel="stylesheet" href="{prefix}assets/allocation/suite.css?v={version}">
