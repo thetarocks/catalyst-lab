@@ -103,7 +103,7 @@ h1 em {
 .presets button[aria-pressed="true"] {
   background: var(--yellow);
   border-color: var(--yellow);
-  color: var(--ink);
+  color: var(--fixed-ink);
 }
 .live-controls {
   display: flex;

@@ -8,16 +8,17 @@
       content="Six reproducible experiments in market microstructure, DeFi, derivatives, portfolio risk, financial networks and auction design. Explore the models, inspect assumptions and download results."
     />
     <title>Experiments · Your Catalyst</title>
-    <link rel="stylesheet" href="./style.css?v=palette-1" />
+    <link rel="stylesheet" href="./style.css?v=mobile-1" />
     <link rel="stylesheet" href="./design.css?v=palette-1" />
-    <link rel="stylesheet" href="./workbench.css?v=palette-1" />
-    <script type="module" src="./app.mjs?v=palette-1"></script>
+    <link rel="stylesheet" href="./workbench.css?v=mobile-1" />
+    <script type="module" src="./app.mjs?v=mobile-1"></script>
     <meta name="theme-color" content="#faf8f2" />
 <link rel="icon" href="/favicon.ico?v=catalyst-1" type="image/x-icon" sizes="32x32">
 <link rel="icon" href="/site/assets/mark.svg?v=catalyst-1" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=catalyst-1" sizes="180x180">
 <script src="/theme.js?v=catalyst-1"></script>
-    <link rel="stylesheet" href="/lab-theme.css?v=palette-1" />
+    <link rel="stylesheet" href="/lab-theme.css?v=mobile-1" />
+    <script src="/lab-nav.js?v=mobile-1" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -28,11 +29,14 @@
       <nav class="site-nav" aria-label="Main navigation">
         <a href="https://yourcatalyst.in/projects/">Projects</a>
         <a href="/experiments/" aria-current="page">Finance notebook</a>
-        <a href="/experiments/learn.html">Maths &amp; code</a>
-        <a href="/">JoSAA simulator</a>
-        <a href="https://thetarocks.github.io/organic-reaction-atlas/">Organic Reaction Atlas</a>
-        <a href="https://yourcatalyst.in/aboutme/">About me</a>
-        <a href="https://github.com/thetarocks/catalyst-lab">GitHub ↗</a>
+        <button id="lab-menu-toggle" class="nav-more" type="button" aria-controls="lab-menu-links" aria-expanded="false" hidden>More <span class="nav-caret" aria-hidden="true"></span></button>
+        <div id="lab-menu-links" class="nav-more-links">
+          <a href="/experiments/learn.html">Maths &amp; code</a>
+          <a href="/">JoSAA simulator</a>
+          <a href="https://thetarocks.github.io/organic-reaction-atlas/">Organic Reaction Atlas</a>
+          <a href="https://yourcatalyst.in/aboutme/">About me</a>
+          <a href="https://github.com/thetarocks/catalyst-lab">GitHub ↗</a>
+        </div>
       </nav>
       <button class="theme-toggle" type="button" aria-pressed="false" hidden>
         <span class="theme-icon" aria-hidden="true"></span> Dark mode

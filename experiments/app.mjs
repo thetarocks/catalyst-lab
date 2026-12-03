@@ -3,7 +3,7 @@ import { models } from "./models.mjs";
 import { topics } from "./topics.mjs";
 import { mountQuickPreview } from "./quick-preview.mjs";
 import { networkView, mountNetwork } from "./network-view.mjs?v=palette-1";
-import { chart, chartShapes, mountCharts } from "./charts.mjs?v=palette-1";
+import { chart, chartShapes, mountCharts } from "./charts.mjs?v=mobile-1";
 import { controlHints, resultNotes, annotatedCharts } from "./live-notes.mjs";
 const main = document.querySelector("main");
 let cancelPending = () => {};

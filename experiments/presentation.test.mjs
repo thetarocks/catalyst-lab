@@ -85,6 +85,8 @@ test("chart labels escape markup and constant axes remain finite", () => {
   assert.ok(!html.includes("<img"));
   assert.ok(!html.includes("<script>"));
   assert.match(html, /&lt;img/);
+  assert.match(html, /class="chart-axis chart-axis-y" aria-hidden="true">&lt;y&gt;<\/div><div class="plot-scroll"/);
+  assert.match(html, /<\/svg><\/div><div class="chart-axis chart-axis-x" aria-hidden="true">&lt;x&gt;<\/div>/);
   assert.doesNotMatch(html, /NaN|Infinity/);
 });
 test("network diagrams account for real liabilities without inventing outside graph edges", () => {
