@@ -140,6 +140,7 @@
   min-height: 42px;
   padding: 6px 10px;
   border-radius: 10px;
+  font-family: inherit;
   font-size: .82rem;
   font-weight: 650;
   line-height: 1.25;
