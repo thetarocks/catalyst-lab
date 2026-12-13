@@ -10,7 +10,7 @@
     :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172b24; background: #faf8f2; }
     * { box-sizing: border-box; }
     body { margin: 0; }
-    main { max-width: 730px; margin: auto; padding: clamp(24px, 6vw, 64px) 24px; }
+    main { max-width: 920px; margin: auto; padding: clamp(24px, 6vw, 64px) 24px; }
     h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.15; margin: 0 0 12px; letter-spacing: -.035em; }
     h2 { font-size: 1.07rem; line-height: 1.5; margin: 0 0 6px; }
     p { line-height: 1.65; margin: 0 0 8px; }
@@ -21,39 +21,71 @@
     a:focus-visible { outline: 2px solid #205b43; outline-offset: 4px; }
     code { font-size: .92em; overflow-wrap: anywhere; user-select: all; }
     .name { font-size: .95rem; font-weight: 600; margin-bottom: 10px; }
+    .home { display: inline-block; padding: 9px 16px; border: 1px solid currentColor; border-radius: 8px; text-decoration: none; font-weight: 600; margin-bottom: 24px; }
+    .home:hover, .home:focus-visible { background: #205b43; color: white; }
+    .award, .columns { display: grid; grid-template-columns: minmax(0, 1fr) 155px 80px; gap: 24px; }
+    .columns, .label { color: #41534b; font-weight: 600; font-size: .9rem; }
+    .columns { padding: 8px 0; }
+    .label { display: none; }
+    .award p { margin: 0; }
+    @media (max-width: 720px) {
+      .columns { display: none; }
+      .award { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+      .award div { width: 100%; }
+      .label { display: inline; }
+      .award > p { font-size: .9rem; }
+    }
   </style>
 </head>
 <body>
 <main>
+  <a class="home" target="_blank" rel="noopener noreferrer" href="/">← Home</a>
   <header>
     <p class="name">Sharvina Srivastava</p>
     <h1>Honors &amp; Awards</h1>
     <p class="intro">Official verification links and supporting records for academic honors and competitions.</p>
   </header>
+  <div class="columns" aria-hidden="true"><span>Award</span><span>Recognition</span><span>Grade</span></div>
   <section class="award">
-    <h2>Singapore and Asian Schools Math Olympiad (SASMO), 2026</h2>
-    <p>Gold Award · National Rank 11 · Global Rank 26</p>
-    <a target="_blank" rel="noopener noreferrer" href="https://form.simcc.org/download-student-performance-report/?certificate=A0823203&amp;contest=2026+SASMO&amp;index_number=091260001297">Official performance report</a>
+    <div>
+      <h2>American Math Olympiad (AMO - SIMCC) Silver: Global Rank 1 &amp; National Rank 1 in the Silver tier</h2>
+      <a target="_blank" rel="noopener noreferrer" href="https://form.simcc.org/download-student-performance-report/?index_number=091251001531&amp;contest=2025%20AMO&amp;certificate=A0608777">Official performance report</a>
+    </div>
+    <p><span class="label">Recognition: </span>International</p>
+    <p><span class="label">Grade: </span>11</p>
   </section>
   <section class="award">
-    <h2>American Mathematics Olympiad (AMO), 2025</h2>
-    <a target="_blank" rel="noopener noreferrer" href="https://form.simcc.org/download-student-performance-report/?index_number=091251001531&amp;contest=2025%20AMO&amp;certificate=A0608777">Official performance report</a>
+    <div>
+      <h2>SASMO: Gold Medal, Global Rank 26, National Rank 11 (Gr 11); Silver Medal, National Rank 27 (Gr 9)</h2>
+      <a target="_blank" rel="noopener noreferrer" href="https://form.simcc.org/download-student-performance-report/?certificate=A0823203&amp;contest=2026+SASMO&amp;index_number=091260001297">Grade 11 performance report</a>
+    </div>
+    <p><span class="label">Recognition: </span>National, International</p>
+    <p><span class="label">Grade: </span>9, 11</p>
   </section>
   <section class="award">
-    <h2>John Locke Institute Essay Competition, 2024</h2>
-    <p>Commendation</p>
-    <a target="_blank" rel="noopener noreferrer" href="https://cdn.certopus.com/pdfs/69ac7ca1069c44999d282129f16bdfd9.pdf">Official certificate (PDF)</a>
+    <div>
+      <h2>John Locke Institute Essay Competition (Economics): Commendation + 500 SGD scholarship</h2>
+      <a target="_blank" rel="noopener noreferrer" href="https://cdn.certopus.com/pdfs/69ac7ca1069c44999d282129f16bdfd9.pdf">Official certificate (PDF)</a>
+    </div>
+    <p><span class="label">Recognition: </span>International</p>
+    <p><span class="label">Grade: </span>10</p>
   </section>
   <section class="award">
-    <h2>International Computer Science Competition (ICSC), 2026</h2>
-    <p>Pre-Finalist</p>
-    <p><a target="_blank" rel="noopener noreferrer" href="https://icscompetition.org/en/verify">Official verification portal</a></p>
-    <p>Verification code: <code>PR-2026-10379CF4A42E</code></p>
+    <div>
+      <h2>ICSC Pre-Final Qualifier; Special Honour for passing every test case</h2>
+      <a target="_blank" rel="noopener noreferrer" href="https://icscompetition.org/en/verify">Official verification portal</a>
+      <p>Verification code: <code>PR-2026-10379CF4A42E</code></p>
+    </div>
+    <p><span class="label">Recognition: </span>International</p>
+    <p><span class="label">Grade: </span>12</p>
   </section>
   <section class="award">
-    <h2>Cambridge International Certificate of Education (ICE)</h2>
-    <p>Distinction</p>
-    <p>Certificate available upon request.</p>
+    <div>
+      <h2>ICE Distinction: Only student with all 8 A*s + 50,000 INR merit scholarship</h2>
+      <a target="_blank" rel="noopener noreferrer" href="ICE_merged.pdf">ICE certificate and scholarship records (PDF)</a>
+    </div>
+    <p><span class="label">Recognition: </span>School</p>
+    <p><span class="label">Grade: </span>10</p>
   </section>
 </main>
 </body>
