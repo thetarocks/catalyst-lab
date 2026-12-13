@@ -1,6 +1,9 @@
 from pathlib import Path
 import json,html,re,hashlib,shutil
 r=Path(__file__).resolve().parents[1];site=r/'site'
+# The standalone honors page is maintained verbatim, outside the portfolio templates.
+honors_page = site / 'honors/index.html'
+honors_original = honors_page.read_bytes()
 (site/'assets/illustrations').mkdir(exist_ok=True)
 (site/'assets/allocation').mkdir(exist_ok=True)
 for name in ['model.mjs','fixtures.mjs','suite.mjs','suite.css']:
@@ -169,3 +172,7 @@ evidence={'scope':'Reconstruction from four hard-coded published W/G summary pai
 # Plain-voice About: motivation and next steps, without invented feedback or endorsements.
 about=f'''<div class="site-about"><div class="about-content"><div class="about-hero"><p class="research-eyebrow">About me</p><h1>Learning by<br><em>making rules run.</em></h1></div><div class="about-copy"><p>I’m Sharvina, a high school student interested in computer science, economics and finance. I got drawn to mechanism design through its parallels with real-life politics: how rules shape representation, access and influence. The JEE admissions race around me also made me curious about how fair counselling rules are. Models gave me a way to make those questions concrete.</p><p>That is the thread between these projects. An admissions rule affects access to a scarce seat. A voting rule changes whose voice carries weight. A market’s matching rule determines the price someone actually pays. I want to make those rules easier to inspect and question.</p><p>My starting point in DAO governance was quadratic voting. Editorial feedback on a rejected submission challenged the assumption that votes and capital concentration would stay fixed under a different rule. That led me to the Sybil follow-up. It taught me to ask how participants might respond to the mechanism, beyond recalculating its immediate outcome.</p><p>Next, I’d like to learn from students and DAO participants about where the models miss their experience. I also want to test richer preferences, archive the governance ballots and add identity costs to the Sybil model. Those are next steps, not completed user studies.</p></div><div class="artifact-links">{chip('Projects','/projects/')}{chip('Finance notebook',lab+'/experiments/')}{chip('DAO preprint on SSRN','https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7103878')}{chip('Source code',repo)}</div><section class="architecture-section about-topics"><p class="research-eyebrow">HOW TO READ THE WORK</p><h2>The model comes<br><em>with its boundaries.</em></h2><div class="architecture-grid"><div><h3>JoSAA</h3><p>Synthetic preferences derived from a sample cutoff table. The single-round result is established theory; the portfolio studies implementation and multi-round counterfactuals.</p></div><div><h3>DAO governance</h3><p>A public SSRN preprint anchors the governance counterfactual. The equal-split Sybil preview is a separate analytical model.</p></div><div><h3>Finance notebook</h3><p>Six established mechanisms, made interactive with seeded inputs, readable explanations, numerical checks and exports.</p></div></div></section></div>{contributions}{validation}</div>'''
 (site/'aboutme/index.html').write_text(wrap(about,'About me',1))
+
+if not honors_page.exists() or honors_page.read_bytes() != honors_original:
+    honors_page.parent.mkdir(parents=True, exist_ok=True)
+    honors_page.write_bytes(honors_original)
