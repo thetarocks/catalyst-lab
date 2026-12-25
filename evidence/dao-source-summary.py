@@ -8,10 +8,34 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 DATA = [
-    {"name": "Grants Milestone 1", "W": 4272.48, "G": 3992.73, "r": 0.9345, "k_star": 4},
-    {"name": "ACryptoS LTIPP", "W": 4030.424074057862, "G": 6257.256652455573, "r": 1.5525057754420664, "k_star": 7},
-    {"name": "Arbitrum Coalition", "W": 5192.48, "G": 73484.43, "r": 14.1521, "k_star": 230},
-    {"name": "Security Enhancement", "W": 3834.53, "G": 110816.18, "r": 28.8995, "k_star": 894}
+    {
+        "name": "Grants Milestone 1",
+        "W": 4272.480385291574,
+        "G": 4161.200925607613,
+        "r": 0.9739543661646636,
+        "k_star": 4
+    },
+    {
+        "name": "ACryptoS LTIPP",
+        "W": 4030.424074057862,
+        "G": 6258.356652475464,
+        "r": 1.5527786995809854,
+        "k_star": 7
+    },
+    {
+        "name": "Arbitrum Coalition",
+        "W": 5192.475670203267,
+        "G": 73500.89036660863,
+        "r": 14.155269092234635,
+        "k_star": 230
+    },
+    {
+        "name": "Security Enhancement",
+        "W": 3834.5311726363047,
+        "G": 110845.93915836203,
+        "r": 28.90729900681798,
+        "k_star": 895
+    }
 ]
 
 def render_plot(output_filename="empirical_reversal_thresholds_k_boundary_phase_space.png"):
