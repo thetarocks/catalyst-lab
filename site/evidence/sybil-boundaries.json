@@ -1,24 +1,24 @@
 {
-  "scope": "Reconstruction from four hard-coded published W/G summary pairs. This verifies algebraic consistency, not raw-ballot provenance or a real attack.",
-  "source_url": "https://github.com/thetarocks/dao-sybil-resilience/blob/main/run_sybil_pipeline.py",
-  "source_sha256": "cb8243b80c21da940f245b5bc190ceaa47aa8f7e6f6185cf49334357bacff9e3",
+  "scope": "Reconstruction from four December 2026 W/G pairs (Grants provisional). This verifies algebraic consistency, not raw-ballot provenance or a real attack.",
+  "source_url": "https://github.com/thetarocks/catalyst-lab/blob/main/evidence/dao-source-summary.py",
+  "source_sha256": "d76facdd540ead3816be414c35e6a070e0746bd5d087e2b52fc75d3a2eae3f92",
   "condition": "(sqrt(k)-1)*W > G",
   "cases": [
     {
       "name": "Grants Milestone 1",
-      "W": 4272.48,
-      "G": 3992.73,
-      "r": 0.9345,
+      "W": 4272.480385291574,
+      "G": 4161.200925607613,
+      "r": 0.9739543661646636,
       "k_star": 4,
       "computed_strict_k_min": 4,
-      "gain_at_threshold": 4272.48,
-      "gain_one_below": 3127.672434321876
+      "gain_at_threshold": 4272.480385291574,
+      "gain_one_below": 3127.672716374884
     },
     {
       "name": "ACryptoS LTIPP",
       "W": 4030.424074057862,
-      "G": 6257.256652455573,
-      "r": 1.5525057754420664,
+      "G": 6258.356652475464,
+      "r": 1.5527786995809854,
       "k_star": 7,
       "computed_strict_k_min": 7,
       "gain_at_threshold": 6633.0757040270155,
@@ -26,23 +26,23 @@
     },
     {
       "name": "Arbitrum Coalition",
-      "W": 5192.48,
-      "G": 73484.43,
-      "r": 14.1521,
+      "W": 5192.475670203267,
+      "G": 73500.89036660863,
+      "r": 14.155269092234635,
       "k_star": 230,
       "computed_strict_k_min": 230,
-      "gain_at_threshold": 73555.37817145759,
-      "gain_one_below": 73384.00069264491
+      "gain_at_threshold": 73555.31683663568,
+      "gain_one_below": 73383.93950072769
     },
     {
       "name": "Security Enhancement",
-      "W": 3834.53,
-      "G": 110816.18,
-      "r": 28.8995,
-      "k_star": 894,
-      "computed_strict_k_min": 894,
-      "gain_at_threshold": 110817.27577245438,
-      "gain_one_below": 110753.13489707214
+      "W": 3834.5311726363047,
+      "G": 110845.93915836203,
+      "r": 28.90729900681798,
+      "k_star": 895,
+      "computed_strict_k_min": 895,
+      "gain_at_threshold": 110881.4146934812,
+      "gain_one_below": 110817.30966144748
     }
   ]
 }
